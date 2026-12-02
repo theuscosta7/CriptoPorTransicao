@@ -21,7 +21,7 @@ const CASOS_TESTE = [
     texto: 'Ataque ao amanhecer!',
     colunas: '4',
     chave: '4,2,1,3',
-    esperado: 'uea!Aa nq mrtaaoehce',
+    esperado: 'qame!te neAuoaca ahr',
   },
   {
     nome: 'Texto Vazio',
