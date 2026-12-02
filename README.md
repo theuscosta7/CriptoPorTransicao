@@ -1,16 +1,60 @@
-# React + Vite
+# Criptografia por Transposição de Colunas
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicação web (React + Vite + Tailwind CSS) que implementa a cifra de transposição por colunas — **Grupo 1** da disciplina de Criptografia em Sistemas Computacionais.
 
-Currently, two official plugins are available:
+## Como funciona
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. O texto é distribuído em linhas, da esquerda para a direita, com `C` colunas por linha (a última linha pode ficar incompleta).
+2. A **chave** é uma permutação de `1..C` que indica a **ordem de leitura** das colunas (não a ordem de preenchimento).
+3. Cada coluna é lida de cima para baixo, na ordem da chave, e os caracteres são concatenados **sem separadores e sem padding**.
 
-## React Compiler
+### Exemplo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Texto `ABCDEFGHIJ`, `C = 4`, chave `3,1,4,2`:
 
-## Expanding the Oxlint configuration
+```
+A B C D
+E F G H
+I J
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Coluna 3 = `CG`, coluna 1 = `AEI`, coluna 4 = `DH`, coluna 2 = `BFJ` → **`CGAEIDHBFJ`**
+
+## Validações
+
+- `C` deve ser um inteiro positivo.
+- A chave deve ter exatamente `C` números, distintos e entre `1` e `C`, separados por vírgula.
+- Erros são exibidos de forma explícita na interface.
+- O texto original é preservado literalmente (espaços, acentos, maiúsculas/minúsculas e Unicode); nenhum `trim` é aplicado.
+
+## Interface
+
+- Entradas: texto original, número de colunas e chave.
+- Saída: texto cifrado, chave utilizada, botão de copiar e visualização da grade (com `␣` para espaço e `∅` para célula vazia).
+- Atalhos com casos de teste pré-carregados.
+
+## Estrutura
+
+```
+src/
+├── App.jsx                       # Interface
+├── utils/transpositionCipher.js  # Lógica: validarParametros e cifrarTransposicao
+├── main.jsx
+└── index.css
+```
+
+## Executando
+
+Requer Node.js.
+
+```bash
+npm install
+npm run dev      # servidor de desenvolvimento
+npm run build    # build de produção
+npm run preview  # pré-visualiza o build
+npm run lint     # oxlint
+```
+
+## Tecnologias
+
+React 19, Vite, Tailwind CSS 4, Oxlint.
